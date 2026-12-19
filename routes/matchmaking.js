@@ -73,6 +73,7 @@ app.get("/fortnite/api/game/v2/matchmaking/account/:accountId/session/:sessionId
 });
 
 app.get("/fortnite/api/matchmaking/session/:sessionId", verifyToken, async (req, res) => {
+    //throw new Error("Error while doing Matchmaking.");
     log.debug(`GET /fortnite/api/matchmaking/session/${req.params.sessionId} called`);
     const playlist = await global.kv.get(`playerPlaylist:${req.user.accountId}`);
     let kvDocument = await global.kv.get(`playerCustomKey:${req.user.accountId}`);

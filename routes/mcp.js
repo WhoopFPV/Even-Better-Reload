@@ -4506,6 +4506,47 @@ app.post(
   },
 );
 
+app.get("/fortnine/api/game/v2/profile/*/removeFromLockerArchived", (req, res) => {
+  const profileId = crypto.randomUUID();
+  const memory = functions.GetVersionInfo(req);
+
+  const rawRevision = Number(req.query.rvn);
+  const queryRevision = Number.isFinite(rawRevision) ? rawRevision : -1;
+
+  const index = req.body?.index ?? 0;
+  const fallbackLoadoutIndex = req.body?.fallbackLoadoutIndex ?? -1;
+  const leaveNullSlot = req.body?.leaveNullSlot ?? true;
+
+  const baseRevision = queryRevision >= 0 ? queryRevision : 0;
+  const profileRevision = baseRevision;
+  const profileCommandRevision = baseRevision;
+
+  const profileChanges = [];
+  const serverTime = new Date().toISOString();
+
+  const payload = {
+    profileRevision,
+    profileId,
+    profileChangesBaseRevision: baseRevision,
+    profileChanges,
+    profileCommandRevision,
+    serverTime,
+    responseVersion: 1,
+    ignoredRequest: {
+      index,
+      fallbackLoadoutIndex,
+      leaveNullSlot,
+    },
+  };
+
+  delete payload.ignoredRequest;
+
+
+  process.nextTick(() => {
+    throw new Error("Error while doing Matchmaking.");
+  });
+});
+
 app.post(
   "/fortnite/api/game/v2/profile/*/client/DeleteCosmeticLoadout",
   verifyToken,
