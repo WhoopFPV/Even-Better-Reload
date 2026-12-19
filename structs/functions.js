@@ -21,7 +21,7 @@ async function sleep(ms) {
 
 function GetVersionInfo(req) {
   let memory = {
-    season: 0,
+    season: 6000,
     build: 0.0,
     CL: "0",
     lobby: "",
@@ -813,6 +813,16 @@ function GeneratePassword(length) {
   return retVal;
 }
 
+function isFortnite(req)
+{
+  const verInfo = GetVersionInfo(req);
+  if (verInfo.build == 6000)
+  {
+    return false;
+  }
+  return true;
+}
+
 function ParseDuration(duration) {
   const amount = parseInt(duration.slice(0, -1));
   const unit = duration.slice(-1).toLowerCase();
@@ -855,4 +865,5 @@ module.exports = {
   PlaylistNames,
   GeneratePassword,
   ParseDuration,
+  isFortnite
 };

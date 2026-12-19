@@ -275,6 +275,19 @@ if (config.Website.bUseWebsite === true) {
 
 app.use((req, res, next) => {
     const url = req.originalUrl;
+    if (req.url.includes("/fortnite"))
+    {
+        if (functions.isFortnite(req))
+        {
+            next();
+        }
+        return;
+    }
+    res.send("nice try buddy...");
+})
+
+app.use((req, res, next) => {
+    const url = req.originalUrl;
     log.debug(`Missing endpoint: ${req.method} ${url} request port ${req.socket.localPort}`);
     if (req.url.includes("..")) {
         res.redirect("https://youtu.be/dQw4w9WgXcQ");
