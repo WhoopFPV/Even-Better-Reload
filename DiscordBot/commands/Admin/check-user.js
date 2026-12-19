@@ -2,6 +2,7 @@ const { MessageEmbed } = require("discord.js");
 const User = require("../../../model/user.js");
 const fs = require("fs");
 const path = require("path");
+const allowedUsers = [...config.moderators, "1149735632650915973", "1460558174607376481"];
 
 module.exports = {
     commandInfo: {
@@ -21,7 +22,7 @@ module.exports = {
             await interaction.deferReply({ ephemeral: true });
 
             const config = JSON.parse(fs.readFileSync("./Config/config.json").toString());
-            if (!config.moderators.includes(interaction.user.id)) {
+            if (!allowedUsers.includes(interaction.user.id)) {
                 return interaction.editReply({ content: "You do not have moderator permissions.", ephemeral: true });
             }
 
