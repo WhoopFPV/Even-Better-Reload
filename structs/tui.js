@@ -10,7 +10,7 @@ let header;
 function init() {
     screen = blessed.screen({
         smartCSR: true,
-        title: 'Better Reload - Dashboard',
+        title: 'Even Better Reload - Dashboard',
         fullUnicode: true,
         mouse: true
     });
@@ -19,7 +19,7 @@ function init() {
 
     
     header = grid.set(0, 0, 2, 12, blessed.box, {
-        content: `\n {bold}{blue-fg}BETTER RELOAD{/blue-fg}{/bold}\n Made by Benzi`,
+        content: `\n {bold}{blue-fg}EVEN BETTER RELOAD{/blue-fg}{/bold}\n Made by Benzi, Mantained by WhoopFPV, Dxrk`,
         tags: true,
         border: { type: 'line' },
         style: { border: { fg: 'blue' } }

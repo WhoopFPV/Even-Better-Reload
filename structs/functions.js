@@ -173,6 +173,7 @@ function getContentPages(req) {
       } else {
         contentpages.dynamicbackgrounds.backgrounds.backgrounds[0].backgroundimage =
           "https://cdn2.unrealengine.com/t-bp20-lobby-2048x1024-d89eb522746c.png";
+          contentpages.dynamicbackgrounds.backgrounds.backgrounds[0].stage = "DefaultNotris";
       }
     }
 

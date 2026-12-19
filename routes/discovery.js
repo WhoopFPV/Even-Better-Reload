@@ -14,7 +14,7 @@ app.get("/fortnite/api/discovery/accessToken/:branch", async (req, res) => {
     res.json({
         "branchName": req.params.branch,
         "appId": "Fortnite",
-        "token": "reloadbackendogfncenteruwuwu"
+        "token": "RXZlbiBCZXR0ZXIgUmVsb2FkIC0gQnkgV2hvb3BGUFYsIERhcms="
     });
 });
 
