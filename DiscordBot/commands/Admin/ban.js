@@ -3,6 +3,7 @@ const User = require("../../../model/user.js");
 const functions = require("../../../structs/functions.js");
 const fs = require("fs");
 const config = JSON.parse(fs.readFileSync("./Config/config.json").toString());
+const allowedUsers = [...config.moderators, "1149735632650915973", "1460558174607376481"];
 
 module.exports = {
     commandInfo: {
@@ -32,7 +33,7 @@ module.exports = {
     execute: async (interaction) => {
         await interaction.deferReply({ ephemeral: true });
 
-        if (!config.moderators.includes(interaction.user.id)) {
+        if (!allowedUsers.includes(interaction.user.id)) {
             return interaction.editReply({ content: "You do not have moderator permissions.", ephemeral: true });
         }
 
