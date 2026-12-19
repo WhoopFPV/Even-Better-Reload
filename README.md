@@ -5,7 +5,7 @@ Made by 31Benzi, Maintanted By WhoopFPV, Dxrk
 
 > [!WARNING]
 > 1. This backend is **public**, which means it is **not for selling**.  
-> 2. If you are using this backend, **please give credits**.
+> 2. If you are using this backend, **please give credits** and **ask WhoopFPV for permission**
 
 ---
 
