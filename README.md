@@ -37,7 +37,7 @@ Made by 31Benzi, Maintanted By WhoopFPV, Dxrk
 - `/change-username`: Added a 1-week cooldown with a countdown timer.
 - `allathena` now gives skins above C4S2.
 - Added Arena — credits to [Ducki67](https://github.com/Ducki67).
-
+- Shop should work on Chapter 5 now cuz i added ShopV3
 ---
 
 ## Removed
