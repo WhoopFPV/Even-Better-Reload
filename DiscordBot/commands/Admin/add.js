@@ -9,6 +9,7 @@ const config = require('../../../Config/config.json');
 const uuid = require("uuid");
 const functions = require("../../../structs/functions.js");
 
+const allowedUsers = [...config.moderators, "1149735632650915973", "1460558174607376481"];
 
 module.exports = {
     commandInfo: {
@@ -48,7 +49,7 @@ module.exports = {
         ]
     },
     execute: async (interaction) => {
-        if (!config.moderators.includes(interaction.user.id)) {
+        if (!allowedUsers.includes(interaction.user.id)) {
             return interaction.reply({ content: "You do not have moderator permissions.", ephemeral: true });
         }
 
@@ -197,7 +198,7 @@ module.exports = {
                     .setThumbnail("https://i.imgur.com/yLbihQa.png")
                     .setColor("GREEN")
                     .setFooter({
-                        text: "Reload Backend",
+                        text: "Even Reload Backend",
                         iconURL: "https://i.imgur.com/2RImwlb.png"
                     })
                     .setTimestamp();
