@@ -55,7 +55,7 @@ module.exports = {
                 { name: "Appeal Reason", value: appealReason, inline: false }
             )
             .setTimestamp()
-            .setFooter({ text: "Reload Backend Appeals", iconURL: "https://i.imgur.com/2RImwlb.png" });
+            .setFooter({ text: "Even Reload Backend Appeals", iconURL: "https://i.imgur.com/2RImwlb.png" });
 
         try {
             await appealChannel.send({ embeds: [appealEmbed] });
