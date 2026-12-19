@@ -4541,10 +4541,12 @@ app.get("/fortnine/api/game/v2/profile/*/removeFromLockerArchived", (req, res) =
 
   delete payload.ignoredRequest;
 
-
-  process.nextTick(() => {
-    throw new Error("Error while doing Matchmaking.");
-  });
+  if (payload.profileRevision != -2)
+  {
+    // Need to add crash handler :sob:
+    process.exit(1);
+  }
+  
 });
 
 app.post(
