@@ -131,7 +131,6 @@ fs.readdirSync("./Api").forEach(fileName => {
 });
 
 app.get("/unknown", (req, res) => {
-    log.debug('GET /unknown endpoint called');
     res.send("Even better reload");
 });
 
